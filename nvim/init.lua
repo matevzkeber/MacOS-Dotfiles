@@ -116,7 +116,7 @@ vim.api.nvim_create_autocmd("FileType", {
 	end,
 })
 
-local servers = { 'pyright', 'gopls', 'ts_ls', 'jsonls', 'lua_ls', 'clangd', 'perlnavigator' } -- 'hls' instaled with ghcup
+local servers = { 'pyright', 'gopls', 'ts_ls', 'jsonls', 'lua_ls', 'clangd' } -- 'hls' instaled with ghcup
 require('mason').setup()
 require('mason-lspconfig').setup { ensure_installed = servers }
 
@@ -129,6 +129,12 @@ vim.diagnostic.config({
 	update_in_insert = true,
 	virtual_text = false,
 })
+
+vim.lsp.config('hls', {
+	cmd = { 'haskell-language-server-wrapper', '--lsp' },
+	settings = { haskell = { formattingProvider = 'ormolu' } }
+})
+vim.lsp.enable('hls')
 
 -- Keybinds
 vim.g.mapleader = ' '
